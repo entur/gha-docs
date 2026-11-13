@@ -9,17 +9,19 @@ on:
       directory:
         type: string
         default: docs
+
+permissions: {}
+
 env:
   GHA_DOCS_PUBLISH_PROJECT: ${{ inputs.project }}
   GHA_DOCS_PUBLISH_DOCS_DIRECTORY: ${{ inputs.directory }}
 
-permissions:
-  contents: read
-  id-token: write
-
 jobs:
   publish:
     runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      id-token: write
     timeout-minutes: 30
     steps:
       - id: set-project-name
